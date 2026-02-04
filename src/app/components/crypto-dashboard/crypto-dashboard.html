@@ -1,0 +1,42 @@
+<div class="container">
+  <h2>MONITOREO DE CRIPTOMONEDAS</h2>
+  
+  <div class="alert-control">
+    <label>Alerta si el precio supera: </label>
+    <input type="number" [(ngModel)]="umbralAlerta">
+  </div>
+
+  <div class="worker-stats">
+    Promedio (Web Worker): <strong>{{ workerStats().promedio | currency }}</strong>
+  </div>
+
+  <table class="crypto-table">
+    <thead>
+      <tr>
+        <th>ACTIVO</th>
+        <th>PRECIO (USD)</th>
+        <th>VARIACIÓN</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of cryptos(); track item.id) {
+        <tr [class.high-value]="item.precio > umbralAlerta()">
+          <td>
+            <div class="coin-info">
+              <img [src]="'https://cryptologos.cc/logos/thumbs/' + item.nombre.toLowerCase() + '.png'" 
+                   class="coin-icon" 
+                   onerror="this.src='assets/generic-coin.png'">
+              {{ item.nombre }}
+            </div>
+          </td>
+          <td [appHighlightChange]="item.precio" class="price-cell">
+            {{ item.precio | currency:'USD' }}
+          </td>
+          <td [style.color]="item.tendencia === 'up' ? '#27ae60' : '#e74c3c'">
+            {{ item.variacion }}% {{ item.tendencia === 'up' ? '▲' : '▼' }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

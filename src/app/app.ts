@@ -1,12 +1,11 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+// src/app/app.ts
+import { Component } from '@angular/core';
+import { CryptoDashboardComponent } from './components/crypto-dashboard/crypto-dashboard';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.scss'
+  standalone: true,
+  imports: [CryptoDashboardComponent], 
+  template: `<app-crypto-dashboard></app-crypto-dashboard>`
 })
-export class App {
-  protected readonly title = signal('crypto-monitor');
-}
+export class AppComponent {}

@@ -1,0 +1,67 @@
+.container {
+  padding: 20px;
+  max-width: 800px;
+  margin: auto;
+  font-family: Arial, sans-serif;
+  color: #ff8c00; // Color Naranja para todo el texto global
+}
+
+.worker-stats {
+  background: #fff5eb;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  border-left: 5px solid #ff8c00;
+  color: #d35400; // Un naranja más oscuro para legibilidad
+}
+
+.alert-control {
+  margin-bottom: 20px;
+  color: #2c3e50; // Dejamos los controles en oscuro para que se vean bien
+  input {
+    padding: 8px;
+    border: 1px solid #ff8c00;
+    border-radius: 4px;
+  }
+}
+
+.crypto-table {
+  width: 100%;
+  border-collapse: collapse;
+  
+  th {
+    text-align: left;
+    color: #ff8c00; 
+    padding: 10px;
+    border-bottom: 2px solid #ffe0b2;
+  }
+
+  td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #fff3e0;
+  }
+
+  .coin-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+  }
+
+  .coin-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+  }
+
+  .price-cell {
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+  }
+}
+
+// Clase para resaltar cuando superamos el umbral (lo recomendado)
+.high-value {
+  background-color: #fff3cd !important;
+  border-left: 5px solid #ff8c00;
+}
